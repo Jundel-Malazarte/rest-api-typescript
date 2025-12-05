@@ -4,10 +4,7 @@ import cors from "cors"
 import helmet from "helmet"
 import { userRouter } from "./users/users.routes"
 import { productRouter } from "./products/products.routes"
-import * as path from "path";
 import userSearchRouter from "./users/userSearch"
-
-const productsFilePath = "C:\\Users\\junde\\OneDrive\\Desktop\\ipt-rest-api-routes\\products.json";
 
 dotevnv.config()
 

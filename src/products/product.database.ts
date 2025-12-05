@@ -1,12 +1,15 @@
 import {Product, UnitProduct, Products} from "./product.interface";
 import { v4 as random} from "uuid"
 import fs from "fs"
+import path from "path"
+
+const productsFilePath = path.resolve(__dirname, "../products.json")
 
 let products : Products = loadProducts()
 
 function loadProducts(): Products{
     try{
-        const data = fs.readFileSync('./products.json', 'utf-8')
+        const data = fs.readFileSync(productsFilePath, 'utf-8')
         return JSON.parse(data)
     }catch(error){
         console.log(`Error ${error}`)
@@ -16,7 +19,7 @@ function loadProducts(): Products{
 
 function saveProducts(){
     try{
-        fs.writeFileSync('./products.json', JSON.stringify(products), 'utf-8')
+        fs.writeFileSync(productsFilePath, JSON.stringify(products), 'utf-8')
         console.log(`Products saved successfully`)
     }catch(error){
         console.log(`Error ${error}`)
