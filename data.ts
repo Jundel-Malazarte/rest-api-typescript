@@ -1,6 +1,6 @@
 export const users = [
-    { name: "John", email: "john@example.com" },
-    { name: "Alice", email: "alice@example.com" },
+    { name: "jundel", email: "jundelmalazarte348@gmail.com" },
+    { name: "admin", email: "admin@gmail.com" },
     // Other user data...
   ];
   

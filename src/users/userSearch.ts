@@ -2,13 +2,15 @@
 
 import express from "express";
 import fs from "fs/promises";
+import path from "path";
 
+const usersFilePath = path.resolve(__dirname, "../users.json");
 const userSearchRouter = express.Router();
 
 // Route for searching by name
 userSearchRouter.get("/search/name", async (req, res) => {
   try {
-    const usersData = await fs.readFile("users.json", "utf8");
+    const usersData = await fs.readFile(usersFilePath, "utf8");
     const users = JSON.parse(usersData);
 
     const { name } = req.query;
@@ -31,7 +33,7 @@ userSearchRouter.get("/search/name", async (req, res) => {
 // Route for searching by email
 userSearchRouter.get("/search/email", async (req, res) => {
   try {
-    const usersData = await fs.readFile("users.json", "utf8");
+    const usersData = await fs.readFile(usersFilePath, "utf8");
     const users = JSON.parse(usersData);
 
     const { email } = req.query;
